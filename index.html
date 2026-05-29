@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>กายภาพบำบัดระบบประสาทในเด็ก — สรุปความรู้พื้นฐาน</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2430;
+    --border: #30363d;
+    --accent: #2dd4bf;
+    --accent2: #f59e0b;
+    --accent3: #818cf8;
+    --accent4: #f472b6;
+    --text: #e6edf3;
+    --text-muted: #7d8590;
+    --text-dim: #484f58;
+    --green: #3fb950;
+    --red: #f85149;
+    --orange: #d29922;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans Thai', 'Sarabun', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 2rem 0 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .header-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+
+  .header-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab {
+    padding: 0.6rem 1.25rem;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: 'IBM Plex Sans Thai', 'Sarabun', sans-serif;
+  }
+
+  .tab:hover { color: var(--text); }
+  .tab.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* MAIN */
+  .main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  /* SECTIONS */
+  .section { display: none; animation: fadeIn 0.3s ease; }
+  .section.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTION HEADER */
+  .section-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+  }
+
+  .section-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* CARDS */
+  .cards { display: flex; flex-direction: column; gap: 1rem; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .card-header {
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    transition: background 0.15s;
+  }
+  .card-header:hover { background: var(--surface2); }
+
+  .card-header-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .card-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .card-subtitle {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .card-chevron {
+    color: var(--text-dim);
+    font-size: 12px;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+  .card.open .card-chevron { transform: rotate(180deg); }
+
+  .card-body {
+    display: none;
+    padding: 0 1.25rem 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+  .card.open .card-body { display: block; }
+
+  /* TABLE */
+  .tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 1rem 0;
+  }
+
+  .tbl th {
+    background: var(--surface2);
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tbl td {
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .tbl tr:last-child td { border-bottom: none; }
+  .tbl tr:hover td { background: var(--surface2); }
+
+  /* BADGES */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .badge-teal { background: rgba(45,212,191,0.15); color: var(--accent); }
+  .badge-amber { background: rgba(245,158,11,0.15); color: var(--accent2); }
+  .badge-purple { background: rgba(129,140,248,0.15); color: var(--accent3); }
+  .badge-pink { background: rgba(244,114,182,0.15); color: var(--accent4); }
+  .badge-green { background: rgba(63,185,80,0.15); color: var(--green); }
+  .badge-red { background: rgba(248,81,73,0.15); color: var(--red); }
+
+  /* MILESTONE TIMELINE */
+  .milestones { display: flex; flex-direction: column; gap: 0; margin: 1rem 0; }
+
+  .milestone {
+    display: flex;
+    gap: 0;
+    position: relative;
+  }
+
+  .milestone-age {
+    width: 70px;
+    flex-shrink: 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 600;
+    padding: 0.6rem 0;
+    text-align: right;
+    padding-right: 1rem;
+  }
+
+  .milestone-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 20px;
+    flex-shrink: 0;
+  }
+
+  .milestone-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-top: 0.85rem;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .milestone-connector {
+    width: 1px;
+    flex: 1;
+    background: var(--border);
+    min-height: 8px;
+  }
+
+  .milestone:last-child .milestone-connector { display: none; }
+
+  .milestone-content {
+    flex: 1;
+    padding: 0.5rem 0 0.5rem 0.75rem;
+    font-size: 13px;
+    color: var(--text);
+  }
+
+  /* LEVEL BARS */
+  .level-bars { display: flex; flex-direction: column; gap: 0.5rem; margin: 1rem 0; }
+
+  .level-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+  .level-bar:hover { background: var(--surface2); }
+  .level-bar.selected { border-color: var(--accent); background: rgba(45,212,191,0.05); }
+
+  .level-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    width: 18px;
+    text-align: center;
+  }
+
+  .level-fill {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--accent);
+    opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+  .level-bar.selected .level-fill { opacity: 1; }
+
+  .level-text { font-size: 13px; flex: 1; }
+
+  .level-detail {
+    display: none;
+    padding: 0.5rem 0.75rem 0.75rem 2.5rem;
+    font-size: 13px;
+    color: var(--text-muted);
+    border-left: 2px solid var(--border);
+    margin: 0 0.75rem 0.75rem;
+  }
+  .level-detail.show { display: block; }
+
+  /* INFO BLOCKS */
+  .info-block {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.875rem 1rem;
+    margin: 0.75rem 0;
+    font-size: 13px;
+  }
+
+  .info-block.teal { border-left: 3px solid var(--accent); }
+  .info-block.amber { border-left: 3px solid var(--accent2); }
+  .info-block.purple { border-left: 3px solid var(--accent3); }
+  .info-block.pink { border-left: 3px solid var(--accent4); }
+  .info-block.green { border-left: 3px solid var(--green); }
+
+  .info-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .teal .info-label { color: var(--accent); }
+  .amber .info-label { color: var(--accent2); }
+  .purple .info-label { color: var(--accent3); }
+  .pink .info-label { color: var(--accent4); }
+  .green .info-label { color: var(--green); }
+
+  /* COMPARE TABLE */
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin: 1rem 0;
+  }
+
+  .compare-col {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.875rem;
+  }
+
+  .compare-col-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--text-muted);
+  }
+
+  .compare-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.3rem; }
+  .compare-col li { font-size: 13px; padding-left: 0.75rem; position: relative; color: var(--text); }
+  .compare-col li::before { content: '—'; position: absolute; left: 0; color: var(--text-dim); }
+
+  /* EVIDENCE METER */
+  .evidence-list { display: flex; flex-direction: column; gap: 0.5rem; margin: 1rem 0; }
+
+  .evidence-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 13px;
+  }
+
+  .evidence-name { width: 200px; flex-shrink: 0; color: var(--text); }
+
+  .evidence-bar-wrap {
+    flex: 1;
+    height: 8px;
+    background: var(--surface2);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .evidence-bar {
+    height: 100%;
+    border-radius: 4px;
+    background: var(--accent);
+    transition: width 0.8s ease;
+  }
+
+  .evidence-label { font-size: 11px; color: var(--text-muted); width: 80px; text-align: right; font-family: 'IBM Plex Mono', monospace; }
+
+  /* QUIZ */
+  .quiz-container { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .quiz-q {
+    padding: 1rem 1.25rem;
+    font-size: 14px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .quiz-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 0.3rem;
+  }
+
+  .quiz-options { padding: 0.75rem 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+
+  .quiz-opt {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.15s;
+    background: none;
+    color: var(--text);
+    text-align: left;
+    font-family: 'IBM Plex Sans Thai', 'Sarabun', sans-serif;
+  }
+  .quiz-opt:hover { background: var(--surface2); border-color: var(--text-dim); }
+  .quiz-opt.correct { background: rgba(63,185,80,0.1); border-color: var(--green); color: var(--green); }
+  .quiz-opt.wrong { background: rgba(248,81,73,0.1); border-color: var(--red); color: var(--red); }
+
+  .quiz-explain {
+    display: none;
+    padding: 0.75rem 1.25rem;
+    font-size: 13px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    background: var(--surface2);
+  }
+  .quiz-explain.show { display: block; }
+
+  /* SCORE */
+  .score-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    font-size: 13px;
+  }
+
+  .score-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  /* SEARCH */
+  .search-wrap {
+    position: relative;
+    margin-bottom: 1.5rem;
+  }
+
+  .search-input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.75rem 1rem 0.75rem 2.5rem;
+    color: var(--text);
+    font-size: 14px;
+    font-family: 'IBM Plex Sans Thai', 'Sarabun', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-input:focus { border-color: var(--accent); }
+  .search-input::placeholder { color: var(--text-dim); }
+
+  .search-icon {
+    position: absolute;
+    left: 0.875rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-dim);
+    font-size: 14px;
+  }
+
+  .glossary-list { display: flex; flex-direction: column; gap: 0.5rem; }
+
+  .glossary-item {
+    padding: 0.75rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .glossary-term {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 140px;
+    flex-shrink: 0;
+    line-height: 1.6;
+  }
+
+  .glossary-def { font-size: 13px; color: var(--text); }
+
+  .glossary-item.hidden { display: none; }
+
+  /* BODY TEXT */
+  p { font-size: 13px; color: var(--text); margin: 0.5rem 0; }
+  h3 { font-size: 13px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.05em; text-transform: uppercase; margin: 1.25rem 0 0.5rem; font-family: 'IBM Plex Mono', monospace; }
+
+  ul.plain { list-style: none; display: flex; flex-direction: column; gap: 0.25rem; }
+  ul.plain li { font-size: 13px; padding-left: 1rem; position: relative; }
+  ul.plain li::before { content: '›'; position: absolute; left: 0; color: var(--accent); }
+
+  @media (max-width: 600px) {
+    .compare { grid-template-columns: 1fr; }
+    .evidence-name { width: 140px; }
+    .glossary-term { min-width: 100px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-tag">Pediatric Neuro Rehabilitation · สรุปความรู้พื้นฐาน</div>
+    <h1>กายภาพบำบัดระบบประสาทในเด็ก</h1>
+    <div class="header-sub">สำหรับนักศึกษากายภาพบำบัด · ครอบคลุม Basic Science · Assessment · Treatment · Evidence</div>
+    <div class="tabs">
+      <button class="tab active" onclick="showSection('foundations')">พื้นฐาน</button>
+      <button class="tab" onclick="showSection('conditions')">โรคที่พบบ่อย</button>
+      <button class="tab" onclick="showSection('assessment')">การประเมิน</button>
+      <button class="tab" onclick="showSection('treatment')">การรักษา</button>
+      <button class="tab" onclick="showSection('quiz')">ทบทวน Q&A</button>
+      <button class="tab" onclick="showSection('glossary')">คำศัพท์</button>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ==================== FOUNDATIONS ==================== -->
+<div class="section active" id="foundations">
+  <div class="section-title">หลักการพื้นฐาน</div>
+  <div class="section-desc">Theoretical frameworks · Motor development · NDT · Family-Centered Care</div>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-icon" style="background:rgba(45,212,191,0.1)">🧠</div>
+          <div>
+            <div class="card-title">หลักการพัฒนาการการเคลื่อนไหว</div>
+            <div class="card-subtitle">Motor Development Principles</div>
+          </div>
+        </div>
+        <div class="card-chevron">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="info-block teal">
+          <div class="info-label">3 หลักการสำคัญ</div>
+          <ul class="plain">
+            <li><strong>Cephalocaudal</strong> — พัฒนาจากหัวลงเท้า ควบคุมคอก่อน แล้วค่อยลงมาที่ขา</li>
+            <li><strong>Proximodistal</strong> — จากแกนกลางออกสู่ปลาย ควบคุม trunk ก่อน จึงมือและนิ้ว</li>
+            <li><strong>General → Specific</strong> — จาก mass movement ทั้งร่างกาย → selective movement ที่ละเอียด</li>
+          </ul>
+        </div>
+
+        <h3>Milestones สำคัญ (Gross Motor)</h3>
+        <div class="milestones">
+          <div class="milestone"><div class="milestone-age">2 เดือน</div><div class="milestone-line"><div class="milestone-dot"></div><div class="milestone-connector"></div></div><div class="milestone-content">ยกหัวท่า prone ได้ 45° · ติดตามวัตถุด้วยสายตา</div></div>
+          <div class="milestone"><div class="milestone-age">4 เดือน</div><div class="milestone-line"><div class="milestone-dot"></div><div class="milestone-connector"></div></div><div class="milestone-content">Head control สมบูรณ์ · เริ่ม rolling</div></div>
+          <div class="milestone"><div class="milestone-age">6 เดือน</div><div class="milestone-line"><div class="milestone-dot"></div><div class="milestone-connector"></div></div><div class="milestone-content">นั่งโดยมีคนช่วย · คว่ำหน้า-หงายได้</div></div>
+          <div class="milestone"><div class="milestone-age">9 เดือน</div><div class="milestone-line"><div class="milestone-dot"></div><div class="milestone-connector"></div></div><div class="milestone-content">นั่งได้เอง · คืบ-คลาน · pull to stand เริ่มต้น</div></div>
+          <div class="milestone"><div class="milestone-age">12 เดือน</div><div class="milestone-line"><div class="milestone-dot"></div><div class="milestone-connector"></div></div><div class="milestone-content">ยืนจับ · เดินข้างเฟอร์นิเจอร์ (cruising)</div></div>
+          <div class="milestone"><div class="milestone-age">15 เดือน</div><div class="milestone-line"><div class="milestone-dot"></div><div class="milestone-connector"></div></div><div class="milestone-content">เดินอิสระได้</div></div>
+          <div class="milestone"><div class="milestone-age">2 ปี</div><div class="milestone-line"><div class="milestone-dot"></div><div class="milestone-connector"></div></div><div class="milestone-content">วิ่งได้ · ขึ้นบันได 2 เท้าต่อขั้น</div></div>
+          <div class="milestone"><div class="milestone-age">3 ปี</div><div class="milestone-line"><div class="milestone-dot"></div><div class="milestone-connector"></div></div><div class="milestone-content">ขึ้นบันไดสลับเท้า · ขี่จักรยาน 3 ล้อ</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-icon" style="background:rgba(129,140,248,0.1)">⚙️</div>
+          <div>
+            <div class="card-title">Theoretical Frameworks</div>
+            <div class="card-subtitle">Dynamic Systems Theory · NGST</div>
+          </div>
+        </div>
+        <div class="card-chevron">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="info-block purple">
+          <div class="info-label">Dynamic Systems Theory (DST) — แนวคิดหลักในปัจจุบัน</div>
+          <p>การเคลื่อนไหวไม่ได้มาจาก "program" ในสมองอย่างเดียว แต่เกิดจาก <strong>interaction</strong> ของ 3 องค์ประกอบ</p>
+          <ul class="plain" style="margin-top:0.5rem">
+            <li><strong>Child</strong> — ระบบประสาท กล้ามเนื้อ โครงสร้าง ความรู้ความเข้าใจ</li>
+            <li><strong>Task</strong> — ลักษณะของงาน/กิจกรรมที่ทำ</li>
+            <li><strong>Environment</strong> — บริบทและสภาพแวดล้อม</li>
+          </ul>
+          <p style="margin-top:0.5rem;color:var(--text-muted)">→ ปรับ environment หรือ task ได้ เด็กจะปรับ movement ตามโดยอัตโนมัติ</p>
+        </div>
+
+        <div class="info-block teal">
+          <div class="info-label">Neuronal Group Selection Theory (NGST) — Edelman</div>
+          <p>Neural circuits ถูก "select" ผ่านการใช้งาน — <strong>use it or lose it</strong></p>
+          <p style="color:var(--text-muted)">→ เป็น theoretical basis ของ Early Intervention ว่าทำไมต้องเริ่มเร็ว</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-icon" style="background:rgba(245,158,11,0.1)">🤲</div>
+          <div>
+            <div class="card-title">NDT (Neurodevelopmental Treatment)</div>
+            <div class="card-subtitle">Bobath Approach</div>
+          </div>
+        </div>
+        <div class="card-chevron">▼</div>
+      </div>
+      <div class="card-body">
+        <p>พัฒนาโดย <strong>Karel และ Berta Bobath</strong> ในทศวรรษ 1940s เริ่มต้นจากการรักษา CP</p>
+
+        <div class="compare" style="margin-top:1rem">
+          <div class="compare-col">
+            <div class="compare-col-title">NDT ดั้งเดิม</div>
+            <ul><li>ลด abnormal tone</li><li>Reflex inhibition</li><li>Therapist-driven</li><li>Handling เป็นหลัก</li></ul>
+          </div>
+          <div class="compare-col">
+            <div class="compare-col-title" style="color:var(--accent)">NDT ปัจจุบัน</div>
+            <ul><li>Optimize function</li><li>Task-oriented approach</li><li>Child active participation</li><li>Activity + environment</li></ul>
+          </div>
+        </div>
+
+        <h3>Key Handling Concepts</h3>
+        <ul class="plain">
+          <li><strong>Key points of control</strong> — เริ่ม proximal ก่อน (pelvis, shoulder girdle) แล้วจึง distal</li>
+          <li><strong>Facilitation</strong> — ช่วยให้เกิด movement pattern ที่ต้องการ</li>
+          <li><strong>Inhibition</strong> — ลด compensatory pattern ที่ไม่พึงประสงค์</li>
+          <li><strong>Weight bearing</strong> — ใช้ proprioceptive input normalize tone และสร้าง stability</li>
+        </ul>
+
+        <div class="info-block amber" style="margin-top:1rem">
+          <div class="info-label">ข้อควรระวัง</div>
+          <p>Evidence ของ NDT handling อย่างเดียวยังอ่อน — systematic review หลายชิ้นพบว่า <strong>task-specific practice ให้ผลดีกว่า</strong> ปัจจุบันใช้ NDT เป็น framework ไม่ใช่ technique เดี่ยว</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-icon" style="background:rgba(244,114,182,0.1)">👨‍👩‍👧</div>
+          <div>
+            <div class="card-title">Family-Centered Care (FCC)</div>
+            <div class="card-subtitle">ทำไมถึงสำคัญที่สุดใน Pediatric PT</div>
+          </div>
+        </div>
+        <div class="card-chevron">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="info-block pink">
+          <div class="info-label">หลักการสำคัญ</div>
+          <p>PT อยู่กับเด็ก <strong>1 ชั่วโมง</strong> — ครอบครัวอยู่กับเด็ก <strong>23 ชั่วโมง</strong></p>
+          <p style="margin-top:0.3rem;color:var(--text-muted)">ครอบครัวคือ co-therapist ตัวจริง ไม่ใช่แค่ผู้ดูแล</p>
+        </div>
+
+        <h3>ทำไม Pediatric PT จึงมี 2 Clients เสมอ</h3>
+        <table class="tbl">
+          <tr><th>ปัญหา</th><th>ผลกระทบต่อการรักษา</th></tr>
+          <tr><td>เด็กสื่อสารตรงไม่ได้</td><td>ต้องอ่าน behavior แทน verbal report</td></tr>
+          <tr><td>Goal setting ผ่านครอบครัว</td><td>อาจไม่ตรงกับความต้องการที่แท้จริงของเด็ก</td></tr>
+          <tr><td>Consent ให้ไม่ได้</td><td>Ethical complexity สูงกว่า adult</td></tr>
+          <tr><td>Outcome เป็น proxy report</td><td>มี bias จาก caregiver เสมอ</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ==================== CONDITIONS ==================== -->
+<div class="section" id="conditions">
+  <div class="section-title">โรคและภาวะที่พบบ่อย</div>
+  <div class="section-desc">CP · Down Syndrome · DCD · Spina Bifida · Pediatric TBI · BPBI · Vojta</div>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-icon" style="background:rgba(45,212,191,0.1)">🧩</div>
+          <div>
+            <div class="card-title">Cerebral Palsy (CP)</div>
+            <div class="card-subtitle">โรคหลักของ Pediatric Neuro PT · พบบ่อยที่สุด</div>
+          </div>
+        </div>
+        <div class="card-chevron">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="info-block teal">
+          <div class="info-label">นิยาม</div>
+          <p>กลุ่มอาการความผิดปกติของการเคลื่อนไหวและท่าทาง จาก <strong>non-progressive lesion</strong> ในสมองที่กำลังพัฒนา (developing brain) — แต่ secondary impairments เปลี่ยนแปลงได้ตลอดชีวิต</p>
+        </div>
+
+        <h3>จำแนกตาม Motor Type</h3>
+        <table class="tbl">
+          <tr><th>ประเภท</th><th>ลักษณะเด่น</th><th>พบบ่อย</th></tr>
+          <tr><td><span class="badge badge-teal">Spastic</span></td><td>Increased tone, hyperreflexia, clasp-knife</td><td>~80%</td></tr>
+          <tr><td><span class="badge badge-amber">Dyskinetic</span></td><td>Athetosis / dystonia, involuntary movement</td><td>~15%</td></tr>
+          <tr><td><span class="badge badge-purple">Ataxic</span></td><td>Coordination ผิดปกติ, hypotonia</td><td>~5%</td></tr>
+          <tr><td><span class="badge badge-pink">Mixed</span></td><td>ผสมกัน</td><td>พบได้</td></tr>
+        </table>
+
+        <h3>GMFCS — คลิกเพื่อดูรายละเอียด</h3>
+        <div class="level-bars" id="gmfcs-bars">
+          <div class="level-bar" onclick="toggleLevel(this, 'gmfcs', 1)"><div class="level-num">I</div><div class="level-fill" style="width:100%"></div><div class="level-text">เดินได้ ไม่มีข้อจำกัด</div></div>
+          <div class="level-detail" id="gmfcs-1">เดินในที่ต่างๆ ได้อิสระ ขึ้นลงบันไดได้ อาจมีข้อจำกัดบ้างเมื่อต้องการ speed หรือ balance สูง</div>
+          <div class="level-bar" onclick="toggleLevel(this, 'gmfcs', 2)"><div class="level-num">II</div><div class="level-fill" style="width:80%"></div><div class="level-text">เดินได้ มีข้อจำกัดบางอย่าง</div></div>
+          <div class="level-detail" id="gmfcs-2">เดินได้ในที่ส่วนใหญ่ มีข้อจำกัดในพื้นผิวขรุขระหรือระยะไกล อาจใช้ราวจับขึ้นบันได</div>
+          <div class="level-bar" onclick="toggleLevel(this, 'gmfcs', 3)"><div class="level-num">III</div><div class="level-fill" style="width:60%"></div><div class="level-text">เดินด้วย assistive device</div></div>
+          <div class="level-detail" id="gmfcs-3">ใช้ walker หรือ crutches เดินในอาคาร อาจใช้ wheelchair ในระยะไกล</div>
+          <div class="level-bar" onclick="toggleLevel(this, 'gmfcs', 4)"><div class="level-num">IV</div><div class="level-fill" style="width:40%"></div><div class="level-text">Self-mobility จำกัด ต้องใช้ wheelchair</div></div>
+          <div class="level-detail" id="gmfcs-4">เคลื่อนที่ด้วย powered wheelchair หรือถูกผลัก อาจยืนด้วยอุปกรณ์ช่วยได้บ้าง</div>
+          <div class="level-bar" onclick="toggleLevel(this, 'gmfcs', 5)"><div class="level-num">V</div><div class="level-fill" style="width:20%"></div><div class="level-text">ขนส่งโดยผู้อื่น ควบคุมตัวเองได้น้อยมาก</div></div>
+          <div class="level-detail" id="gmfcs-5">ต้องการผู้ดูแลในทุกการเคลื่อนไหว ไม่สามารถควบคุม head และ trunk ได้อิสระ</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-icon" style="background:rgba(245,158,11,0.1)">🧬</div>
+          <div>
+            <div class="card-title">Down Syndrome (Trisomy 21)</div>
+            <div class="card-subtitle">Hypotonia · Ligamentous laxity · Motor delay</div>
+          </div>
+        </div>
+        <div class="card-chevron">▼</div>
+      </div>
+      <div class="card-body">
+        <table class="tbl">
+          <tr><th>Impairment</th><th>ผลต่อ PT</th></tr>
+          <tr><td>Hypotonia ทั่วร่างกาย</td><td>Postural control ทุกอย่างได้รับผลกระทบ</td></tr>
+          <tr><td>Ligamentous laxity</td><td>Joint hypermobility — ระวัง Atlantoaxial instability!</td></tr>
+          <tr><td>Motor milestone ล่าช้า</td><td>เดินเฉลี่ยที่ ~24 เดือน (ปกติ 12–15 เดือน)</td></tr>
+          <tr><td>Cognitive + sensory</td><td>ต้องปรับ approach ให้เหมาะสม</td></tr>
+        </table>
+
+        <div class="info-block amber">
+          <div class="info-label">⚠️ ต้องระวัง — Atlantoaxial Instability</div>
+          <p>Screen ก่อนทำกิจกรรม high-impact หรือ cervical flexion ทุกครั้ง หากไม่แน่ใจให้ consult แพทย์ก่อน</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-icon" style="background:rgba(129,140,248,0.1)">🎯</div>
+          <div>
+            <div class="card-title">Developmental Coordination Disorder (DCD)</div>
+            <div class="card-subtitle">ความผิดปกติของ motor coordination ที่ไม่มี lesion ชัดเจน</div>
+          </div>
+        </div>
+        <div class="card-chevron">▼</div>
+      </div>
+      <div class="card-body">
+        <ul class="plain">
+          <li>ไม่มี "lesion" ชัดเจน — เป็น neurodevelopmental condition</li>
+          <li>มักถูก diagnose ช้า เพราะดูเหมือน "แค่เงอะงะ"</li>
+          <li>ส่งผลต่อ ADL และ academic performance</li>
+          <li>พบร่วมกับ ADHD และ ASD บ่อยมาก</li>
+        </ul>
+        <div class="info-block purple" style="margin-top:0.75rem">
+          <div class="info-label">PT Approach</div>
+          <p><strong>Task-oriented</strong> — ฝึก functional task โดยตรง ไม่ใช่ drill movement components</p>
+          <p style="margin-top:0.3rem"><strong>CO-OP</strong> (Cognitive Orientation to daily Occupational Performance) — สอนให้เด็ก problem-solve การเคลื่อนไหวเอง</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-icon" style="background:rgba(63,185,80,0.1)">🦴</div>
+          <div>
+            <div class="card-title">Spina Bifida (Myelomeningocele)</div>
+            <div class="card-subtitle">ระดับ lesion กำหนดทุกอย่าง</div>
+          </div>
+        </div>
+        <div class="card-chevron">▼</div>
+      </div>
+      <div class="card-body">
+        <table class="tbl">
+          <tr><th>ระดับ Lesion</th><th>Motor Function</th><th>Mobility</th></tr>
+          <tr><td>Thoracic</td><td>Paraplegia</td><td>Wheelchair</td></tr>
+          <tr><td>L1–L2</td><td>Hip flexion เท่านั้น</td><td>HKAFO / wheelchair</td></tr>
+          <tr><td>L3–L4</td><td>Knee extension ได้</td><td>KAFO</td></tr>
+          <tr><td>L4–L5</td><td>Dorsiflexion ได้</td><td>AFO</td></tr>
+          <tr><td>Sacral</td><td>ใกล้ปกติ</td><td>อาจไม่ต้องใช้อุปกรณ์</td></tr>
+        </table>
+
+        <div class="info-block amber">
+          <div class="info-label">⚠️ 3 สิ่งที่ต้องระวัง</div>
+          <ul class="plain">
+            <li><strong>Hydrocephalus + VP shunt</strong> — สังเกต sign of shunt malfunction ทุกครั้ง</li>
+            <li><strong>Latex allergy</strong> — พบสูงมากในกลุ่มนี้ ต้องแจ้งทีมเสมอ</li>
+            <li><strong>Skin integrity</strong> — sensation ลดลง pressure ulcer risk สูง</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-icon" style="background:rgba(244,114,182,0.1)">🔬</div>
+          <div>
+            <div class="card-title">Vojta Therapy</div>
+            <div class="card-subtitle">Reflex Locomotion · นิยมมากในไทยและยุโรป</div>
+          </div>
+        </div>
+        <div class="card-chevron">▼</div>
+      </div>
+      <div class="card-body">
+        <p>พัฒนาโดย <strong>Prof. Václav Vojta</strong> จากเชโกสโลวาเกีย ในทศวรรษ 1950–60s</p>
+
+        <div class="info-block pink">
+          <div class="info-label">แนวคิดหลัก — Reflex Locomotion</div>
+          <p>Locomotion patterns ถูก hardwired ใน CNS ตั้งแต่กำเนิด การกระตุ้น <strong>Vojta Zones</strong> ในท่าที่กำหนดจะ activate global movement pattern โดยอัตโนมัติ ไม่ต้องรอ voluntary control ของเด็ก</p>
+        </div>
+
+        <h3>2 Patterns หลัก</h3>
+        <ul class="plain">
+          <li><strong>Reflex Creeping</strong> — การคืบในท่า prone</li>
+          <li><strong>Reflex Rolling</strong> — การกลิ้งจาก supine → side → prone</li>
+        </ul>
+
+        <h3>ข้อบ่งชี้</h3>
+        <ul class="plain">
+          <li>CP ทุก type โดยเฉพาะ early intervention ในทารก</li>
+          <li>Central Coordination Disturbance (CCD) — กลุ่มเสี่ยงก่อน diagnose CP</li>
+          <li>Spina bifida · Brachial plexus injury · Muscular torticollis</li>
+        </ul>
+
+        <div class="compare" style="margin-top:1rem">
+          <div class="compare-col">
+            <div class="compare-col-title" style="color:var(--accent4)">จุดเด่น</div>
+            <ul>
+              <li>ใช้ได้ตั้งแต่แรกเกิด</li>
+              <li>ไม่ต้องรอ cooperation</li>
+              <li>Training system ชัดเจน</li>
+              <li>นิยมมากในยุโรป</li>
+            </ul>
+          </div>
+          <div class="compare-col">
+            <div class="compare-col-title" style="color:var(--orange)">ข้อวิจารณ์</div>
+            <ul>
+              <li>RCT คุณภาพสูงยังน้อย</li>
+              <li>Mechanism ยังถกเถียง</li>
+              <li>เด็กร้องไห้ระหว่างทำ</li>
+              <li>เด็ก passive มาก</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ==================== ASSESSMENT ==================== -->
+<div class="section" id="assessment">
+  <div class="section-title">เครื่องมือประเมิน</div>
+  <div class="section-desc">จัดตาม ICF Framework · Body Function → Activity → Participation</div>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-icon" style="background:rgba(45,212,191,0.1)">📊</div>
+          <div>
+            <div class="card-title">Gross Motor</div>
+            <div class="card-subtitle">GMFCS · GMFM-66/88</div>
+          </div>
+        </div>
+        <div class="card-chevron">▼</div>
+      </div>
+      <div class="card-body">
+        <table class="tbl">
+          <tr><th>Tool</th><th>วัตถุประสงค์</th><th>หมายเหตุ</th></tr>
+          <tr><td><strong>GMFCS</strong></td><td>จำแนกระดับ (ไม่ใช่วัด change)</td><td>ใช้คู่กับ GMFM เสมอ</td></tr>
+          <tr><td><strong>GMFM-88</strong></td><td>วัด gross motor function ใน CP</td><td>5 dimensions, ครอบคลุม</td></tr>
+          <tr><td><strong>GMFM-66</strong></td><td>Sensitive กว่า ใช้ Rasch analysis</td><td>Gold standard ปัจจุบัน</td></tr>
+        </table>
+
+        <h3>5 Dimensions ของ GMFM-88</h3>
+        <ul class="plain">
+          <li><strong>A</strong> — Lying & Rolling</li>
+          <li><strong>B</strong> — Sitting</li>
+          <li><strong>C</strong> — Crawling & Kneeling</li>
+          <li><strong>D</strong> — Standing</li>
+          <li><strong>E</strong> — Walking, Running, Jumping</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-icon" style="background:rgba(245,158,11,0.1)">👶</div>
+          <div>
+            <div class="card-title">Developmental Screening & Diagnosis</div>
+            <div class="card-subtitle">DDST-II · AIMS · Bayley-4</div>
+          </div>
+        </div>
+        <div class="card-chevron">▼</div>
+      </div>
+      <div class="card-body">
+        <table class="tbl">
+          <tr><th>Tool</th><th>อายุ</th><th>ประเภท</th><th>Domain</th></tr>
+          <tr><td><strong>DDST-II</strong></td><td>0–6 ปี</td><td><span class="badge badge-amber">Screening</span></td><td>Personal-social, Fine motor, Language, Gross motor</td></tr>
+          <tr><td><strong>AIMS</strong></td><td>0–18 เดือน</td><td><span class="badge badge-teal">Observational</span></td><td>Prone, Supine, Sitting, Standing</td></tr>
+          <tr><td><strong>Bayley-4</strong></td><td>1–42 เดือน</td><td><span class="badge badge-purple">Diagnostic</span></td><td>Cognitive, Language, Motor, Social, Adaptive</td></tr>
+        </table>
+
+        <div class="info-block amber">
+          <div class="info-label">AIMS — ข้อดีพิเศษ</div>
+          <p>Observational เท่านั้น ไม่ต้อง handle เด็ก เหมาะสำหรับ track preterm และ at-risk infants</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-icon" style="background:rgba(129,140,248,0.1)">⚖️</div>
+          <div>
+            <div class="card-title">Spasticity & Tone</div>
+            <div class="card-subtitle">MAS · Modified Tardieu Scale</div>
+          </div>
+        </div>
+        <div class="card-chevron">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="compare">
+          <div class="compare-col">
+            <div class="compare-col-title">Modified Ashworth Scale</div>
+            <ul>
+              <li>คุ้นเคยจาก adult</li>
+              <li>วัดง่าย รวดเร็ว</li>
+              <li>แยก spasticity vs contracture ไม่ได้</li>
+            </ul>
+          </div>
+          <div class="compare-col">
+            <div class="compare-col-title" style="color:var(--accent)">Modified Tardieu Scale ✓ Preferred ใน CP</div>
+            <ul>
+              <li>วัด R1 (catch angle)</li>
+              <li>วัด R2 (PROM)</li>
+              <li>Spasticity angle = R2 − R1</li>
+              <li>แยก true spasticity vs contracture ได้</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-icon" style="background:rgba(244,114,182,0.1)">🏃</div>
+          <div>
+            <div class="card-title">Activity & Participation</div>
+            <div class="card-subtitle">PEDI · WeeFIM · PBS</div>
+          </div>
+        </div>
+        <div class="card-chevron">▼</div>
+      </div>
+      <div class="card-body">
+        <table class="tbl">
+          <tr><th>Tool</th><th>อายุ</th><th>Domain</th><th>เทียบกับ Adult</th></tr>
+          <tr><td><strong>PEDI / PEDI-CAT</strong></td><td>6 เดือน – 7.5 ปี</td><td>Self-care, Mobility, Social</td><td>—</td></tr>
+          <tr><td><strong>WeeFIM</strong></td><td>6 เดือน – 7 ปี</td><td>Self-care, Mobility, Cognition</td><td>← FIM</td></tr>
+          <tr><td><strong>PBS</strong></td><td>School-age</td><td>Balance, 14 items</td><td>← Berg Balance Scale</td></tr>
+          <tr><td><strong>BOT-2</strong></td><td>4–21 ปี</td><td>Gross + Fine motor, Balance</td><td>ใช้ใน DCD บ่อย</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ==================== TREATMENT ==================== -->
+<div class="section" id="treatment">
+  <div class="section-title">แนวทางการรักษา</div>
+  <div class="section-desc">Evidence-based approaches · Task-oriented · CIMT · Treadmill · Orthotics</div>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-icon" style="background:rgba(45,212,191,0.1)">🎮</div>
+          <div>
+            <div class="card-title">Task-Oriented / Motor Learning Approach</div>
+            <div class="card-subtitle">Evidence สูงสุด · ฝึก functional task โดยตรง</div>
+          </div>
+        </div>
+        <div class="card-chevron">▼</div>
+      </div>
+      <div class="card-body">
+        <ul class="plain">
+          <li>ฝึก <strong>functional task โดยตรง</strong> — walking ก็ฝึก walking ไม่ใช่ drill กล้ามเนื้อเดี่ยวๆ</li>
+          <li>ใช้ <strong>repetition + variability</strong> — ทำซ้ำมากพอและเปลี่ยน context บ้าง</li>
+          <li><strong>Errorful learning</strong> ดีกว่า errorless ใน motor skill acquisition</li>
+          <li>กำหนด task ที่ <strong>meaningful</strong> สำหรับเด็กและครอบครัว</li>
+        </ul>
+        <div class="info-block teal" style="margin-top:0.75rem">
+          <div class="info-label">DST Application</div>
+          <p>ปรับ environment และ task demand แทนที่จะ handle เด็กตลอดเวลา — เด็กจะปรับ movement ตามเองโดยอัตโนมัติ</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-icon" style="background:rgba(244,114,182,0.1)">💪</div>
+          <div>
+            <div class="card-title">CIMT (Constraint-Induced Movement Therapy)</div>
+            <div class="card-subtitle">CP Hemiplegia · Evidence แข็งแกร่ง</div>
+          </div>
+        </div>
+        <div class="card-chevron">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="info-block pink">
+          <div class="info-label">หลักการ</div>
+          <p>Constrain แขนข้างดี → Force use แขนข้าง affected อย่างเข้มข้น → Use-dependent cortical reorganization</p>
+        </div>
+
+        <table class="tbl" style="margin-top:0.75rem">
+          <tr><th>รูปแบบ</th><th>ลักษณะ</th><th>เหมาะกับ</th></tr>
+          <tr><td>Traditional CIMT</td><td>Constrain 90% waking hours</td><td>เด็กโต</td></tr>
+          <tr><td>Modified CIMT</td><td>Constrain น้อยกว่า</td><td>เด็กเล็ก</td></tr>
+          <tr><td>Baby CIMT</td><td>Constraint แบบ gentle</td><td>3–12 เดือน</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-icon" style="background:rgba(129,140,248,0.1)">🚶</div>
+          <div>
+            <div class="card-title">Treadmill + PBWS · Robotic Gait</div>
+            <div class="card-subtitle">Partial Body Weight Support · เชื่อมกับ RAGT</div>
+          </div>
+        </div>
+        <div class="card-chevron">▼</div>
+      </div>
+      <div class="card-body">
+        <table class="tbl">
+          <tr><th>Adult RAGT</th><th>Pediatric equivalent</th></tr>
+          <tr><td>EksoNR / HIWIN</td><td>Treadmill + harness / Lokomat Pediatric</td></tr>
+          <tr><td>Fixed gait pattern</td><td>Facilitated stepping</td></tr>
+          <tr><td>SCI / Stroke / TBI</td><td>CP / Down syndrome / Spina bifida</td></tr>
+        </table>
+
+        <div class="info-block purple" style="margin-top:0.75rem">
+          <div class="info-label">Evidence ใน CP</div>
+          <p>Treadmill training ช่วย improve walking speed และ endurance ใน CP GMFCS I–III — dosage สำคัญ ต้องการ repetition สูง</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-icon" style="background:rgba(63,185,80,0.1)">💉</div>
+          <div>
+            <div class="card-title">BoNT-A + Serial Casting + Orthotics</div>
+            <div class="card-subtitle">จัดการ Spasticity และ Contracture</div>
+          </div>
+        </div>
+        <div class="card-chevron">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="info-block green">
+          <div class="info-label">BoNT-A + PT — Window of Opportunity</div>
+          <p>BoNT-A ลด spasticity <strong>ชั่วคราว 3–6 เดือน</strong> — PT เข้มข้นหลังฉีดทันทีให้ผลดีที่สุด อย่าปล่อยให้ window นี้หมดไปเปล่า</p>
+        </div>
+
+        <h3>AFO ประเภทที่พบบ่อย</h3>
+        <table class="tbl">
+          <tr><th>ประเภท</th><th>ใช้กับ</th></tr>
+          <tr><td>Solid AFO</td><td>Severe spasticity, poor control</td></tr>
+          <tr><td>Hinged AFO</td><td>มี some control, ต้องการ push-off</td></tr>
+          <tr><td>Dynamic AFO (DAFO)</td><td>เด็กเล็ก, tone ไม่สูงมาก</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-icon" style="background:rgba(245,158,11,0.1)">🌊</div>
+          <div>
+            <div class="card-title">Early Intervention · Aquatic · Hippotherapy</div>
+            <div class="card-subtitle">Adjunctive approaches</div>
+          </div>
+        </div>
+        <div class="card-chevron">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="info-block teal">
+          <div class="info-label">Early Intervention — ทำไมต้องเร็ว</div>
+          <p>Critical period ของ neuroplasticity คือ <strong>0–3 ปี</strong> — ยิ่งเร็วยิ่งดี GAME Approach: ตั้ง Goals ร่วมกับครอบครัว + Activity-based + Motor Enrichment ผ่าน play</p>
+        </div>
+
+        <div class="compare" style="margin-top:0.75rem">
+          <div class="compare-col">
+            <div class="compare-col-title">Aquatic Therapy</div>
+            <ul>
+              <li>Buoyancy ลด weight bearing</li>
+              <li>เหมาะกับเด็กที่ยังเดินบนบกไม่ได้</li>
+              <li>Sensory input unique</li>
+              <li>Evidence: ปานกลาง</li>
+            </ul>
+          </div>
+          <div class="compare-col">
+            <div class="compare-col-title">Hippotherapy</div>
+            <ul>
+              <li>การเคลื่อนไหวม้าเป็น therapeutic tool</li>
+              <li>Trunk control, pelvic mobility</li>
+              <li>ดีสำหรับ sensory processing</li>
+              <li>Evidence: ปานกลาง</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <h3 style="margin-top:2rem">Evidence Summary</h3>
+  <div class="evidence-list" id="evidence-list">
+    <div class="evidence-item"><div class="evidence-name">CIMT (CP hemiplegia)</div><div class="evidence-bar-wrap"><div class="evidence-bar" style="width:90%;background:var(--green)"></div></div><div class="evidence-label">สูง</div></div>
+    <div class="evidence-item"><div class="evidence-name">Task-oriented practice</div><div class="evidence-bar-wrap"><div class="evidence-bar" style="width:85%;background:var(--green)"></div></div><div class="evidence-label">สูง</div></div>
+    <div class="evidence-item"><div class="evidence-name">Strength training</div><div class="evidence-bar-wrap"><div class="evidence-bar" style="width:75%;background:var(--accent)"></div></div><div class="evidence-label">ปานกลาง–สูง</div></div>
+    <div class="evidence-item"><div class="evidence-name">Treadmill / PBWS</div><div class="evidence-bar-wrap"><div class="evidence-bar" style="width:70%;background:var(--accent)"></div></div><div class="evidence-label">ปานกลาง–สูง</div></div>
+    <div class="evidence-item"><div class="evidence-name">Hippotherapy</div><div class="evidence-bar-wrap"><div class="evidence-bar" style="width:50%;background:var(--accent2)"></div></div><div class="evidence-label">ปานกลาง</div></div>
+    <div class="evidence-item"><div class="evidence-name">Aquatic therapy</div><div class="evidence-bar-wrap"><div class="evidence-bar" style="width:45%;background:var(--accent2)"></div></div><div class="evidence-label">ปานกลาง</div></div>
+    <div class="evidence-item"><div class="evidence-name">NDT handling alone</div><div class="evidence-bar-wrap"><div class="evidence-bar" style="width:30%;background:var(--red)"></div></div><div class="evidence-label">ต่ำ–ปานกลาง</div></div>
+  </div>
+</div>
+
+<!-- ==================== QUIZ ==================== -->
+<div class="section" id="quiz">
+  <div class="section-title">ทบทวนความรู้</div>
+  <div class="section-desc">คลิกคำตอบที่คิดว่าถูก · จะแสดงคำอธิบายทันที</div>
+
+  <div class="score-bar">
+    <div class="score-num" id="score-display">0/0</div>
+    <div style="flex:1">
+      <div style="font-size:13px;font-weight:600;margin-bottom:2px">คะแนน</div>
+      <div style="font-size:12px;color:var(--text-muted)" id="score-desc">เริ่มตอบคำถามเพื่อดูคะแนน</div>
+    </div>
+    <button onclick="resetQuiz()" style="padding:0.4rem 0.75rem;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text-muted);cursor:pointer;font-size:12px;font-family:'IBM Plex Sans Thai',sans-serif">รีเซ็ต</button>
+  </div>
+
+  <div class="quiz-container" id="quiz-container"></div>
+</div>
+
+<!-- ==================== GLOSSARY ==================== -->
+<div class="section" id="glossary">
+  <div class="section-title">คำศัพท์เทคนิค</div>
+  <div class="section-desc">ค้นหาคำศัพท์ภาษาอังกฤษพร้อมคำอธิบายภาษาไทย</div>
+
+  <div class="search-wrap">
+    <div class="search-icon">🔍</div>
+    <input class="search-input" type="text" placeholder="พิมพ์คำค้นหา เช่น GMFCS, spasticity, NDT..." oninput="searchGlossary(this.value)" id="glossary-search">
+  </div>
+
+  <div class="glossary-list" id="glossary-list"></div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+// TAB SWITCHING
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// CARD TOGGLE
+function toggleCard(header) {
+  const card = header.parentElement;
+  card.classList.toggle('open');
+}
+
+// GMFCS LEVEL
+function toggleLevel(bar, prefix, num) {
+  const detail = document.getElementById(prefix + '-' + num);
+  const isOpen = detail.classList.contains('show');
+  document.querySelectorAll('[id^="' + prefix + '-"]').forEach(d => d.classList.remove('show'));
+  document.querySelectorAll('#' + prefix + '-bars .level-bar').forEach(b => b.classList.remove('selected'));
+  if (!isOpen) {
+    detail.classList.add('show');
+    bar.classList.add('selected');
+  }
+}
+
+// QUIZ DATA
+const quizData = [
+  {
+    q: "CP (Cerebral Palsy) ถูกนิยามว่าเกิดจาก lesion ประเภทใด?",
+    opts: ["Progressive lesion ในสมอง", "Non-progressive lesion ในสมองที่กำลังพัฒนา", "Peripheral nerve injury", "Spinal cord injury"],
+    ans: 1,
+    explain: "CP เกิดจาก non-progressive lesion ใน developing brain — แต่ secondary impairments เช่น contracture และ deformity สามารถเปลี่ยนแปลงได้ตลอดชีวิต"
+  },
+  {
+    q: "GMFCS Level III หมายความว่าอะไร?",
+    opts: ["เดินได้อิสระ ไม่มีข้อจำกัด", "เดินได้ มีข้อจำกัดบางอย่าง", "เดินด้วย assistive device", "ต้องใช้ wheelchair ตลอดเวลา"],
+    ans: 2,
+    explain: "GMFCS Level III คือเดินได้ด้วย assistive device เช่น walker หรือ crutches ในอาคาร แต่อาจต้องใช้ wheelchair ในระยะไกล"
+  },
+  {
+    q: "Modified Tardieu Scale ดีกว่า Modified Ashworth Scale ใน CP เพราะ?",
+    opts: ["ใช้เวลาน้อยกว่า", "แยก true spasticity กับ contracture ได้ดีกว่า", "ไม่ต้อง handle เด็ก", "วัดได้ในทุก joint"],
+    ans: 1,
+    explain: "Modified Tardieu วัด R1 (catch angle) และ R2 (PROM) คำนวณ spasticity angle = R2 - R1 ทำให้แยกแยะ true spasticity จาก fixed contracture ได้ดีกว่า MAS"
+  },
+  {
+    q: "Dynamic Systems Theory (DST) มองว่าการเคลื่อนไหวเกิดจากอะไร?",
+    opts: ["Motor program ในสมองอย่างเดียว", "Reflex เท่านั้น", "Interaction ระหว่าง Child, Task และ Environment", "Genetic programming"],
+    ans: 2,
+    explain: "DST เชื่อว่าการเคลื่อนไหวเกิดจาก interaction ของ 3 ระบบ — Child (ร่างกายและสมอง), Task (ลักษณะงาน), Environment (บริบท) ไม่มี motor program ตายตัว"
+  },
+  {
+    q: "Vojta Therapy มีข้อดีที่เหนือกว่า approach อื่นในแง่ใด?",
+    opts: ["Evidence base สูงที่สุด", "ใช้ได้ตั้งแต่แรกเกิด ไม่ต้องรอ cooperation ของเด็ก", "เด็ก active participation มากที่สุด", "ราคาถูกที่สุด"],
+    ans: 1,
+    explain: "Vojta Therapy ใช้ reflex locomotion ที่ hardwired ใน CNS ทำให้ activate movement pattern ได้โดยไม่ต้องรอ voluntary control — จึงใช้กับทารกแรกเกิดได้เลย"
+  },
+  {
+    q: "CIMT (Constraint-Induced Movement Therapy) เหมาะกับ CP ประเภทใดที่สุด?",
+    opts: ["CP quadriplegia", "CP diplegia", "CP hemiplegia", "CP ataxic"],
+    ans: 2,
+    explain: "CIMT ออกแบบมาสำหรับ CP hemiplegia โดยเฉพาะ — constrain แขนข้างดี เพื่อ force use แขนข้าง affected อิง use-dependent cortical reorganization"
+  },
+  {
+    q: "Down Syndrome มีข้อควรระวังสำคัญอะไรก่อนทำ exercise?",
+    opts: ["Latex allergy", "Atlantoaxial instability", "VP shunt malfunction", "Pressure ulcer"],
+    ans: 1,
+    explain: "Down Syndrome มี ligamentous laxity ทำให้เกิด atlantoaxial instability ได้บ่อย ต้อง screen ก่อนกิจกรรมที่มี cervical flexion หรือ high-impact เสมอ"
+  },
+  {
+    q: "AIMS (Alberta Infant Motor Scale) มีลักษณะพิเศษคืออะไร?",
+    opts: ["ใช้ได้กับเด็กอายุ 0-18 ปี", "Observational ไม่ต้อง handle เด็ก", "วัดได้ทั้ง gross และ fine motor", "ต้องใช้อุปกรณ์พิเศษ"],
+    ans: 1,
+    explain: "AIMS เป็น observational scale — therapist สังเกตการเคลื่อนไหวใน 4 positions (prone, supine, sitting, standing) โดยไม่ต้อง handle เด็ก เหมาะสำหรับ track preterm และ at-risk infants"
+  },
+  {
+    q: "ทำไม Family-Centered Care จึงจำเป็นใน Pediatric PT มากกว่า Adult PT?",
+    opts: ["เพราะเด็กน่ารักกว่า", "เพราะ PT อยู่กับเด็กแค่ 1 ชั่วโมง แต่ครอบครัวอยู่ 23 ชั่วโมง", "เพราะกฎหมายบังคับ", "เพราะเด็กไม่สามารถจ่ายค่ารักษาเองได้"],
+    ans: 1,
+    explain: "ครอบครัวคือ co-therapist ตัวจริง เพราะอยู่กับเด็กตลอดเวลา การ empower ครอบครัวให้ทำ home program ได้ถูกต้องมีผลต่อ outcome มากกว่า session ที่ clinic"
+  },
+  {
+    q: "BoNT-A ฉีดแล้ว PT ควรทำอย่างไร?",
+    opts: ["รอ 1 เดือนแล้วค่อยเริ่ม PT", "เริ่ม PT เข้มข้นทันทีใน window 3-6 เดือน", "หยุด PT ระหว่างที่ยา ออกฤทธิ์", "ลด intensity ของ PT ลงเพื่อป้องกัน overload"],
+    ans: 1,
+    explain: "BoNT-A ลด spasticity ชั่วคราว 3-6 เดือน — นี่คือ window of opportunity ที่ PT ต้องเข้มข้นที่สุด เพื่อใช้ประโยชน์จากช่วงที่ tone ลดลง ฝึก ROM, strength และ functional movement"
+  }
+];
+
+let score = 0;
+let answered = 0;
+
+function buildQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  quizData.forEach((q, i) => {
+    const card = document.createElement('div');
+    card.className = 'quiz-card';
+    card.innerHTML = `
+      <div class="quiz-q">
+        <div class="quiz-num">ข้อที่ ${i+1} / ${quizData.length}</div>
+        ${q.q}
+      </div>
+      <div class="quiz-options">
+        ${q.opts.map((o, j) => `<button class="quiz-opt" onclick="answerQuiz(this, ${i}, ${j})">${o}</button>`).join('')}
+      </div>
+      <div class="quiz-explain" id="explain-${i}">💡 ${q.explain}</div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function answerQuiz(btn, qi, optIdx) {
+  const card = btn.closest('.quiz-card');
+  if (card.dataset.answered) return;
+  card.dataset.answered = 'true';
+  answered++;
+
+  const opts = card.querySelectorAll('.quiz-opt');
+  opts.forEach(o => o.style.pointerEvents = 'none');
+
+  if (optIdx === quizData[qi].ans) {
+    btn.classList.add('correct');
+    score++;
+  } else {
+    btn.classList.add('wrong');
+    opts[quizData[qi].ans].classList.add('correct');
+  }
+
+  document.getElementById('explain-' + qi).classList.add('show');
+  document.getElementById('score-display').textContent = score + '/' + answered;
+  document.getElementById('score-desc').textContent = answered === quizData.length
+    ? (score >= 8 ? '🎉 ยอดเยี่ยม พร้อมสอบแล้ว!' : score >= 6 ? '👍 ดีมาก ทบทวนอีกนิด' : '📚 ลองอ่านซ้ำแล้วทำใหม่นะครับ')
+    : `ตอบแล้ว ${answered}/${quizData.length} ข้อ`;
+}
+
+function resetQuiz() {
+  score = 0;
+  answered = 0;
+  document.getElementById('score-display').textContent = '0/0';
+  document.getElementById('score-desc').textContent = 'เริ่มตอบคำถามเพื่อดูคะแนน';
+  buildQuiz();
+}
+
+// GLOSSARY DATA
+const glossaryData = [
+  { term: 'Cerebral Palsy (CP)', def: 'โรคสมองพิการ — ความผิดปกติของการเคลื่อนไหวจาก non-progressive lesion ในสมองที่กำลังพัฒนา' },
+  { term: 'GMFCS', def: 'Gross Motor Function Classification System — ระบบจำแนกระดับความสามารถ gross motor ใน CP 5 ระดับ (I–V)' },
+  { term: 'GMFM', def: 'Gross Motor Function Measure — เครื่องมือวัด gross motor function ใน CP มี 5 dimensions (A–E)' },
+  { term: 'NDT / Bobath', def: 'Neurodevelopmental Treatment — approach ที่พัฒนาโดย Bobath ใช้ facilitation และ inhibition เพื่อ optimize movement' },
+  { term: 'Dynamic Systems Theory', def: 'ทฤษฎีที่มองการเคลื่อนไหวเป็นผลจาก interaction ระหว่าง Child, Task และ Environment' },
+  { term: 'NGST', def: 'Neuronal Group Selection Theory — neural circuits ถูก select ผ่านการใช้งาน (use it or lose it) — basis ของ early intervention' },
+  { term: 'Vojta Therapy', def: 'การรักษาโดยกระตุ้น Vojta Zones เพื่อ activate reflex locomotion patterns (reflex creeping, reflex rolling)' },
+  { term: 'CIMT', def: 'Constraint-Induced Movement Therapy — จำกัดแขนข้างดี เพื่อ force use แขนข้าง affected ใช้ใน CP hemiplegia' },
+  { term: 'Spasticity', def: 'ภาวะกล้ามเนื้อเกร็ง velocity-dependent — เพิ่มขึ้นเมื่อยืดกล้ามเนื้อเร็ว วัดด้วย Modified Tardieu Scale ใน CP' },
+  { term: 'Modified Tardieu Scale', def: 'เครื่องมือวัด spasticity ใน CP — วัด R1 (catch angle) และ R2 (PROM) แล้วคำนวณ spasticity angle = R2−R1' },
+  { term: 'PEDI', def: 'Pediatric Evaluation of Disability Inventory — วัด functional ability และ caregiver assistance ด้าน self-care, mobility, social' },
+  { term: 'WeeFIM', def: 'Functional Independence Measure for Children — ดัดแปลงจาก FIM สำหรับเด็ก 6 เดือน–7 ปี' },
+  { term: 'AIMS', def: 'Alberta Infant Motor Scale — observational scale วัด motor development ทารก 0–18 เดือน ไม่ต้อง handle เด็ก' },
+  { term: 'DDST-II', def: 'Denver Developmental Screening Test II — screening tool พัฒนาการ 0–6 ปี ใน 4 domain (Personal-social, Fine motor, Language, Gross motor)' },
+  { term: 'AFO', def: 'Ankle-Foot Orthosis — อุปกรณ์ orthotics สำหรับข้อเท้าและเท้า มีทั้ง solid, hinged และ dynamic (DAFO)' },
+  { term: 'BoNT-A', def: 'Botulinum Toxin Type A — ยาฉีดลด spasticity ชั่วคราว 3–6 เดือน ควรทำ PT เข้มข้นในช่วง window นี้' },
+  { term: 'PBWS', def: 'Partial Body Weight Support — ลด weight bearing ขณะฝึก treadmill เหมาะกับเด็กที่ยังเดินไม่ได้หรือ endurance ต่ำ' },
+  { term: 'Atlantoaxial Instability', def: 'ความไม่มั่นคงของข้อต่อ C1–C2 พบบ่อยใน Down Syndrome ต้อง screen ก่อนกิจกรรม high-impact' },
+  { term: 'DCD', def: 'Developmental Coordination Disorder — ความผิดปกติของ motor coordination ไม่มี lesion ชัดเจน ส่งผลต่อ ADL และ academic' },
+  { term: 'Myelomeningocele', def: 'ชนิดรุนแรงที่สุดของ Spina Bifida — ถุงน้ำโป่งออกทางช่องสันหลังมีเนื้อเยื่อประสาทอยู่ด้วย ระดับ lesion กำหนด motor function' },
+  { term: 'Family-Centered Care', def: 'แนวทางที่มองครอบครัวเป็น co-therapist ไม่ใช่แค่ผู้ดูแล — จำเป็นเพราะครอบครัวอยู่กับเด็ก 23 ชั่วโมงต่อวัน' },
+  { term: 'Key Points of Control', def: 'จุดบนร่างกายที่ therapist ใช้ควบคุมการเคลื่อนไหวใน NDT — เริ่ม proximal (pelvis, shoulder girdle) ก่อน distal' },
+  { term: 'Cephalocaudal', def: 'หลักพัฒนาการที่พัฒนาจากหัวลงเท้า — ควบคุมคอและหัวก่อน แล้วจึงลำตัว และขาตามลำดับ' },
+  { term: 'Serial Casting', def: 'การใส่เฝือกเพื่อยืด soft tissue อย่างต่อเนื่อง เปลี่ยนทุก 1–2 สัปดาห์ ใช้กับ equinus foot ใน CP มักทำร่วมกับ BoNT-A' },
+  { term: 'MACS', def: 'Manual Ability Classification System — จำแนกระดับ hand function ใน CP 5 ระดับ ถามจาก caregiver ไม่ต้องทดสอบโดยตรง' },
+];
+
+function buildGlossary(filter = '') {
+  const list = document.getElementById('glossary-list');
+  list.innerHTML = '';
+  const filtered = glossaryData.filter(g =>
+    g.term.toLowerCase().includes(filter.toLowerCase()) ||
+    g.def.toLowerCase().includes(filter.toLowerCase())
+  );
+  if (filtered.length === 0) {
+    list.innerHTML = '<div style="color:var(--text-muted);font-size:13px;padding:1rem">ไม่พบคำที่ค้นหา</div>';
+    return;
+  }
+  filtered.forEach(g => {
+    const item = document.createElement('div');
+    item.className = 'glossary-item';
+    item.innerHTML = `<div class="glossary-term">${g.term}</div><div class="glossary-def">${g.def}</div>`;
+    list.appendChild(item);
+  });
+}
+
+function searchGlossary(val) { buildGlossary(val); }
+
+// INIT
+buildQuiz();
+buildGlossary();
+</script>
+</body>
+</html>
